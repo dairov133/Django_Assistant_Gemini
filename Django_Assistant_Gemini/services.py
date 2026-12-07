@@ -20,8 +20,8 @@ def generate_text(prompt, api_key):
 
     if not response.ok:
     raise GenerationError(
-        f"Gemini қатесі: HTTP {response.status_code} — {response.text[:1000]}"
-    )
+    f"Gemini қатесі: HTTP {response.status_code} — {response.text[:1000]}"
+)
 
     try:
         answer = read_answer(response.json())
