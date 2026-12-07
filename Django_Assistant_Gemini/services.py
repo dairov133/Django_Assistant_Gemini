@@ -1,5 +1,5 @@
-﻿import os
-
+﻿
+import os
 import requests
 
 
@@ -10,7 +10,7 @@ class GenerationError(Exception):
 def generate_text(prompt, api_key):
     if not api_key:
         raise GenerationError(
-            "API кілті енгізілмеген. Кілтті терминалда орнатып, серверді қайта қосыңыз."
+            "API кілті енгізілмеген. Render Environment бөлімін тексеріңіз."
         )
 
     try:
@@ -19,9 +19,9 @@ def generate_text(prompt, api_key):
         raise GenerationError("API-ға қосылу мүмкін болмады.") from error
 
     if not response.ok:
-    raise GenerationError(
-    f"Gemini қатесі: HTTP {response.status_code} — {response.text[:1000]}"
-)
+        raise GenerationError(
+            f"Gemini қатесі: HTTP {response.status_code} — {response.text[:1000]}"
+        )
 
     try:
         answer = read_answer(response.json())
@@ -32,6 +32,7 @@ def generate_text(prompt, api_key):
         raise GenerationError("Модель бос жауап қайтарды.")
 
     return answer.strip()
+
 
 MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.1-flash-lite"
 
