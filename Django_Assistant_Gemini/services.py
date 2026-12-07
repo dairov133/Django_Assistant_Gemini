@@ -19,7 +19,9 @@ def generate_text(prompt, api_key):
         raise GenerationError("API-ға қосылу мүмкін болмады.") from error
 
     if not response.ok:
-        raise GenerationError(f"Провайдер HTTP {response.status_code} қатесін қайтарды.")
+    raise GenerationError(
+        f"Gemini қатесі: HTTP {response.status_code} — {response.text[:1000]}"
+    )
 
     try:
         answer = read_answer(response.json())
