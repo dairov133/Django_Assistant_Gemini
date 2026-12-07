@@ -16,7 +16,9 @@ def generate_text(prompt, api_key):
     try:
         response = request_text(prompt, api_key)
     except requests.RequestException as error:
-        raise GenerationError("API-ға қосылу мүмкін болмады.") from error
+    raise GenerationError(
+        f"Қосылу қатесі: {type(error).__name__}: {error}"
+    ) from error
 
     if not response.ok:
         raise GenerationError(
